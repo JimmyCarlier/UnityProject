@@ -20,8 +20,8 @@ public class SaveLvlJimmy : MonoBehaviour
     {
         if (hasCheckpoint)
         {
-            Player.Owner.Teleport(checkpointPosition);
-            Player.Owner.SetState(Player.PlayerState.Idle);
+            Player.Instance.Teleport(checkpointPosition);
+            Player.Instance.SetState(Player.PlayerState.Idle);
 
             Debug.Log("Joueur respawné au checkpoint");
         }

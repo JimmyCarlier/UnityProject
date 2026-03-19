@@ -34,22 +34,21 @@ public class TitleAnimator : MonoBehaviour
     [Tooltip("Vitesse du squish")]
     public float squishSpeed = 1.3f;
 
-    // -------------------------------------------------------
+    
     private RectTransform _rect;
     private Vector2        _startAnchoredPos;
     private Vector3        _baseScale;
 
     private float _popInTimer   = 0f;
     private bool  _popInDone    = false;
-    private float _popInPhase   = 0f; // 0→overshoot, 1→settle
+    private float _popInPhase   = 0f; 
 
     void Awake()
     {
         _rect             = GetComponent<RectTransform>();
         _startAnchoredPos = _rect.anchoredPosition;
         _baseScale        = _rect.localScale;
-
-        // Démarre invisible pour le pop-in
+        
         _rect.localScale = Vector3.zero;
     }
 
@@ -63,10 +62,7 @@ public class TitleAnimator : MonoBehaviour
 
         AnimateIdle();
     }
-
-    // -------------------------------------------------------
-    // Pop-in : scale de 0 → overshoot → 1 (easing custom)
-    // -------------------------------------------------------
+    
     void AnimatePopIn()
     {
         _popInTimer += Time.deltaTime;
@@ -76,13 +72,13 @@ public class TitleAnimator : MonoBehaviour
 
         if (t < 0.7f)
         {
-            // Phase montée : 0 → overshoot
+
             float t2 = t / 0.7f;
             scale = Mathf.Lerp(popInStartScale, popInOvershoot, EaseOutBack(t2));
         }
         else
         {
-            // Phase retombée : overshoot → 1
+
             float t2 = (t - 0.7f) / 0.3f;
             scale = Mathf.Lerp(popInOvershoot, 1f, EaseOutQuad(t2));
         }
@@ -96,22 +92,20 @@ public class TitleAnimator : MonoBehaviour
         }
     }
 
-    // -------------------------------------------------------
-    // Idle : bob + tilt + squish en continu
-    // -------------------------------------------------------
+
     void AnimateIdle()
     {
         float time = Time.time;
 
-        // --- Flottement vertical ---
+ 
         float bobOffset = Mathf.Sin(time * bobSpeed * Mathf.PI * 2f) * bobAmplitude;
         _rect.anchoredPosition = _startAnchoredPos + new Vector2(0f, bobOffset);
 
-        // --- Rotation oscillante (légèrement déphasée du bob) ---
+  
         float tilt = Mathf.Sin(time * tiltSpeed * Mathf.PI * 2f + 0.5f) * tiltAngle;
         _rect.localEulerAngles = new Vector3(0f, 0f, tilt);
 
-        // --- Squish / Stretch (perpendiculaire au bob) ---
+ 
         float squish = Mathf.Sin(time * squishSpeed * Mathf.PI * 2f) * squishAmount;
         _rect.localScale = new Vector3(
             _baseScale.x * (1f - squish),
@@ -119,10 +113,7 @@ public class TitleAnimator : MonoBehaviour
             _baseScale.z
         );
     }
-
-    // -------------------------------------------------------
-    // Easings
-    // -------------------------------------------------------
+    
     static float EaseOutBack(float t)
     {
         const float c1 = 1.70158f;

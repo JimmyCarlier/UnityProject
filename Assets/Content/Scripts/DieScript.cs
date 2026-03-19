@@ -7,7 +7,7 @@ public class DieScript : MonoBehaviour
     {
         if (col.CompareTag("Player"))
         {
-            Player.Owner.Eliminate();
+            Player.Instance.Eliminate();
             StartCoroutine(WaitAndRespawn());
         }
     }

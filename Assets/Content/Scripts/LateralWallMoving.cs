@@ -26,10 +26,10 @@ public class LateralWallMoving : MonoBehaviour
 
     void OnTriggerEnter(Collider col)
     {
-        if (Player.Owner && Player.Owner.gameObject == col.gameObject)
+        if (Player.Instance && Player.Instance.gameObject == col.gameObject)
         {
             Vector3 force = transform.InverseTransformPoint(col.transform.position).x > 0 ? Vector3.right :  Vector3.left;
-            Player.Owner.AddExtraForce(force * 100, false, 0.2f, curve);
+            Player.Instance.AddForce(force * 100);
             
         }
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RotationPal : MonoBehaviour
 {
-    [SerializeField] private float rotationSpeed = 90f; // degrés par seconde
+    [SerializeField] private float rotationSpeed = 90f; 
     [SerializeField] private Vector3 rotationAxis = Vector3.up; 
 
     void Update()
